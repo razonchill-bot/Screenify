@@ -10,7 +10,7 @@
     "db:push": "prisma db push",
     "db:seed": "tsx prisma/seed.ts",
     "db:setup": "prisma generate && prisma db push && tsx prisma/seed.ts",
-    "posters": "node scripts/generate-posters.mjs"
+    "posters": "node scripts/fetch-posters.mjs"
   },
   "dependencies": {
     "@prisma/client": "^6.19.3",

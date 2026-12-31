@@ -8,7 +8,7 @@ const movieSchema = z.object({
   description: z.string().trim().min(10).max(1500),
   genre: z.string().trim().min(2).max(50),
   durationMins: z.coerce.number().int().min(30).max(400),
-  posterUrl: z.string().trim().min(1).max(300).default('/posters/inception.svg'),
+  posterUrl: z.string().trim().min(1).max(300).default('/posters/inception.jpg'),
   language: z.string().trim().min(2).max(50).default('English'),
   rating: z.string().trim().min(1).max(10).default('PG'),
   releaseYear: z.coerce.number().int().min(1900).max(2100).optional(),

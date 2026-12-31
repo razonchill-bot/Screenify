@@ -69,7 +69,7 @@ const newMovie = await api('/api/admin/movies', {
     description: 'A temporary test film created to verify admin catalog creation.',
     genre: 'Drama',
     durationMins: 110,
-    posterUrl: '/posters/starlight-cafe.svg',
+    posterUrl: '/posters/inception.jpg',
   },
 });
 assert(newMovie.status === 201 && newMovie.data.movie.title === 'Smoke Test Premiere', 'Admin adds a movie');
