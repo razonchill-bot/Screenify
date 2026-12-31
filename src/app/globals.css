@@ -4,29 +4,29 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --bg: #f7f4ee;
-  --surface: #ffffff;
-  --surface-alt: #efe9de;
+  --bg: #f6f3ed;
+  --surface: #fffdf9;
+  --surface-alt: #ece6da;
   --ink: #1c1917;
   --muted: #6b6258;
   --line: #ded6c8;
-  --accent: #b45309;
-  --accent-strong: #92400e;
-  --accent-soft: #fef3c7;
-  --nav-bg: rgba(247, 244, 238, 0.92);
+  --accent: #a34a12;
+  --accent-strong: #7d360a;
+  --accent-soft: #f6e6d4;
+  --nav-bg: rgba(246, 243, 237, 0.94);
 }
 
 .dark {
-  --bg: #0d0b10;
-  --surface: #19161e;
-  --surface-alt: #231f2a;
-  --ink: #f5f0e8;
-  --muted: #a69d93;
-  --line: #332d3b;
-  --accent: #f0a44b;
-  --accent-strong: #ffc178;
-  --accent-soft: #3a2918;
-  --nav-bg: rgba(13, 11, 16, 0.92);
+  --bg: #12100e;
+  --surface: #1c1916;
+  --surface-alt: #27231f;
+  --ink: #f3eee6;
+  --muted: #a79e93;
+  --line: #37312a;
+  --accent: #e39b54;
+  --accent-strong: #f2b77a;
+  --accent-soft: #362718;
+  --nav-bg: rgba(18, 16, 14, 0.94);
 }
 
 @theme inline {
@@ -50,15 +50,11 @@ body {
   transition: background-color 180ms ease, color 180ms ease;
 }
 
-/* Film-grain-free subtle cinema ambience on the home hero. */
-.hero-glow {
-  background:
-    radial-gradient(circle at 18% 20%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 55%),
-    radial-gradient(circle at 85% 10%, color-mix(in srgb, #7c3aed 12%, transparent), transparent 50%);
-}
-
+/* Signature detail: the notched edge of a printed cinema ticket stub. */
 .ticket-perforation {
-  background-image: radial-gradient(circle at 0 50%, var(--bg) 8px, transparent 9px);
+  background-image: radial-gradient(circle at 0 50%, var(--bg) 6px, transparent 7px);
+  background-size: 14px 100%;
+  background-repeat: repeat-x;
 }
 
 /* Prevent theme flash before hydration via inline script in root layout. */

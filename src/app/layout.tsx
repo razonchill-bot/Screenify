@@ -26,7 +26,7 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
         <footer className="border-t border-line bg-surface">
           <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
             <p>
-              <span className="font-display font-bold text-ink">Screenify</span> · PULZ&apos;27 ICT Competition Project
+              <span className="font-display font-medium text-ink">Screenify</span> · PULZ&apos;27 ICT Competition Project
             </p>
             <p>Simulated payments only · No real transactions are processed</p>
           </div>

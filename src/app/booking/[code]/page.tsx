@@ -45,13 +45,13 @@ export default async function BookingConfirmationPage({
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-14">
-      <div className="mb-8 rounded-2xl border border-emerald-500/40 bg-emerald-500/10 p-6 text-center">
-        <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-emerald-500 text-white">
-          <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2.5">
+      <div className="mb-8 rounded-xl border border-emerald-600/30 bg-emerald-600/10 p-6 text-center">
+        <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full border border-emerald-600/40 text-emerald-700 dark:text-emerald-400">
+          <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="1.5">
             <path d="m5 13 4 4L19 7" />
           </svg>
         </div>
-        <h1 className="font-display text-3xl font-bold text-ink">Booking Confirmed!</h1>
+        <h1 className="font-display text-3xl font-medium text-ink">Booking confirmed</h1>
         <p className="mt-2 text-sm text-muted">
           Your seats are reserved. Show the QR code below at the cinema entrance.
         </p>
@@ -60,11 +60,11 @@ export default async function BookingConfirmationPage({
       <ETicket booking={record} />
 
       <div className="mt-6 flex flex-wrap justify-center gap-3">
-        <Link href="/my-bookings" className="rounded-xl bg-accent px-5 py-2.5 text-sm font-semibold text-white hover:bg-accent-strong">
-          View My Bookings
+        <Link href="/my-bookings" className="rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-accent-strong">
+          My bookings
         </Link>
-        <Link href="/" className="rounded-xl border border-line px-5 py-2.5 text-sm font-semibold text-ink hover:border-accent">
-          Browse More Movies
+        <Link href="/" className="rounded-lg border border-line px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:border-accent">
+          Browse movies
         </Link>
       </div>
 

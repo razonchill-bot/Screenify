@@ -36,7 +36,7 @@ export function Navbar({ user }: NavbarProps) {
         key={href}
         href={href}
         onClick={() => setMenuOpen(false)}
-        className={`rounded-lg px-3 py-2 text-sm font-medium transition ${
+        className={`rounded-lg px-3 py-2 text-sm transition-colors ${
           active ? 'bg-accent-soft text-accent-strong' : 'text-muted hover:text-ink'
         }`}
       >
@@ -49,12 +49,13 @@ export function Navbar({ user }: NavbarProps) {
     <header className="sticky top-0 z-40 border-b border-line backdrop-blur-md" style={{ backgroundColor: 'var(--nav-bg)' }}>
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
         <Link href="/" className="flex items-center gap-2.5">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-accent text-white shadow-sm">
-            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor">
-              <path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm3.2 3v8l7-4-7-4Zm8.8 0v1.6h2V8h-2Zm0 3.2v1.6h2v-1.6h-2Z" />
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent text-white">
+            <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="1.5">
+              <rect x="2.5" y="4.5" width="19" height="15" rx="2" />
+              <path d="M10 9.5l5 2.5-5 2.5v-5Z" />
             </svg>
           </span>
-          <span className="font-display text-xl font-bold tracking-tight text-ink">Screenify</span>
+          <span className="font-display text-xl font-medium text-ink">Screenify</span>
         </Link>
 
         <nav className="hidden items-center gap-1 md:flex">{links.map((l) => navLink(l.href, l.label))}</nav>
@@ -64,17 +65,13 @@ export function Navbar({ user }: NavbarProps) {
           {user ? (
             <div className="hidden items-center gap-2 md:flex">
               <span className="text-sm text-muted">
-                Hi, <span className="font-semibold text-ink">{user.name.split(' ')[0]}</span>
+                <span className="font-medium text-ink">{user.name.split(' ')[0]}</span>
+                {user.role === 'ADMIN' && <span className="ml-1.5 text-xs text-accent-strong">Admin</span>}
               </span>
-              {user.role === 'ADMIN' && (
-                <span className="rounded-full bg-accent-soft px-2 py-0.5 text-[11px] font-semibold text-accent-strong">
-                  ADMIN
-                </span>
-              )}
               <button
                 type="button"
                 onClick={signOut}
-                className="rounded-lg border border-line px-3 py-1.5 text-sm text-muted transition hover:border-accent hover:text-accent"
+                className="rounded-lg border border-line px-3 py-1.5 text-sm text-muted transition-colors hover:border-accent hover:text-ink"
               >
                 Sign out
               </button>
@@ -86,7 +83,7 @@ export function Navbar({ user }: NavbarProps) {
               </Link>
               <Link
                 href="/register"
-                className="rounded-lg bg-accent px-3.5 py-2 text-sm font-semibold text-white transition hover:bg-accent-strong"
+                className="rounded-lg bg-accent px-3.5 py-2 text-sm font-medium text-white transition-colors hover:bg-accent-strong"
               >
                 Register
               </Link>

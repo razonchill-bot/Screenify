@@ -121,6 +121,6 @@ const recs = await api('/api/recommendations?movieId=' + catalog.data.movies[0].
 assert(recs.status === 200 && recs.data.recommendations.length > 0, 'Recommendations endpoint returns movies');
 
 const home = await fetch(BASE).then((r) => r.text());
-assert(home.includes('Screenify') && home.includes('Movie nights'), 'Home page renders');
+assert(home.includes('Screenify') && home.includes('Pick your film'), 'Home page renders');
 
 console.log('\nAll smoke tests passed!');

@@ -46,10 +46,10 @@ export function AuthForm({ mode, nextPath }: AuthFormProps) {
 
   return (
     <div className="mx-auto max-w-md px-4 py-12 sm:px-6 sm:py-16">
-      <div className="rounded-3xl border border-line bg-surface p-6 shadow-sm sm:p-8">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Screenify Account</p>
-        <h1 className="mt-2 font-display text-3xl font-bold text-ink">
-          {isRegister ? 'Create your account' : 'Welcome back'}
+      <div className="rounded-xl border border-line bg-surface p-6 sm:p-8">
+        <p className="text-sm text-accent-strong">Screenify account</p>
+        <h1 className="mt-2 font-display text-3xl font-medium text-ink">
+          {isRegister ? 'Create your account' : 'Sign in'}
         </h1>
         <p className="mt-2 text-sm text-muted">
           {isRegister
@@ -67,7 +67,7 @@ export function AuthForm({ mode, nextPath }: AuthFormProps) {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Kasun Perera"
-                className="w-full rounded-xl border border-line bg-bg px-3.5 py-2.5 text-sm text-ink outline-none focus:border-accent"
+                className="w-full rounded-lg border border-line bg-bg px-3.5 py-2.5 text-sm text-ink outline-none focus:border-accent"
               />
             </label>
           )}
@@ -98,7 +98,7 @@ export function AuthForm({ mode, nextPath }: AuthFormProps) {
           </label>
 
           {error && (
-            <p role="alert" className="rounded-xl border border-red-400/50 bg-red-500/10 px-3 py-2 text-sm text-red-600 dark:text-red-300">
+            <p role="alert" className="rounded-lg border border-red-400/50 bg-red-500/10 px-3 py-2 text-sm text-red-600 dark:text-red-300">
               {error}
             </p>
           )}
@@ -106,21 +106,21 @@ export function AuthForm({ mode, nextPath }: AuthFormProps) {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full rounded-xl bg-accent py-3 text-sm font-bold text-white transition hover:bg-accent-strong disabled:opacity-50"
+            className="w-full rounded-lg bg-accent py-3 text-sm font-medium text-white transition-colors hover:bg-accent-strong disabled:opacity-50"
           >
-            {submitting ? 'Please wait...' : isRegister ? 'Create Account' : 'Sign In'}
+            {submitting ? 'Please wait' : isRegister ? 'Create account' : 'Sign in'}
           </button>
         </form>
 
         <p className="mt-5 text-center text-sm text-muted">
           {isRegister ? 'Already have an account?' : 'New to Screenify?'}{' '}
-          <Link href={isRegister ? '/login' : '/register'} className="font-semibold text-accent hover:underline">
+          <Link href={isRegister ? '/login' : '/register'} className="font-medium text-accent-strong hover:underline">
             {isRegister ? 'Sign in' : 'Create an account'}
           </Link>
         </p>
 
-        <div className="mt-6 rounded-xl border border-dashed border-line bg-bg p-3 text-xs text-muted">
-          <p className="font-semibold text-ink">Demo credentials</p>
+        <div className="mt-6 rounded-lg border border-dashed border-line bg-bg p-3 text-xs text-muted">
+          <p className="font-medium text-ink">Demo credentials</p>
           <p className="mt-1">User: user@screenify.lk / user123</p>
           <p>Admin: admin@screenify.lk / admin123</p>
         </div>

@@ -50,7 +50,7 @@ export function MovieExplorer({ initialMovies, genres }: MovieExplorerProps) {
 
   return (
     <div>
-      <div className="mb-6 flex flex-col gap-3 rounded-2xl border border-line bg-surface p-4 shadow-sm sm:p-5">
+      <div className="mb-6 flex flex-col gap-4 rounded-xl border border-line bg-surface p-4 sm:p-5">
         <div className="flex flex-col gap-3 sm:flex-row">
           <label className="relative flex-1">
             <span className="sr-only">Search movies</span>
@@ -68,8 +68,8 @@ export function MovieExplorer({ initialMovies, genres }: MovieExplorerProps) {
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search by title, genre, or keyword..."
-              className="w-full rounded-xl border border-line bg-bg py-2.5 pl-11 pr-3 text-sm text-ink outline-none transition placeholder:text-muted focus:border-accent"
+              placeholder="Search movies"
+              className="w-full rounded-lg border border-line bg-bg py-2.5 pl-11 pr-3 text-sm text-ink outline-none transition-colors placeholder:text-muted focus:border-accent"
             />
           </label>
 
@@ -78,7 +78,7 @@ export function MovieExplorer({ initialMovies, genres }: MovieExplorerProps) {
               value={genre}
               onChange={(e) => setGenre(e.target.value)}
               aria-label="Filter by genre"
-              className="rounded-xl border border-line bg-bg px-3 py-2.5 text-sm text-ink outline-none focus:border-accent"
+              className="rounded-lg border border-line bg-bg px-3 py-2.5 text-sm text-ink outline-none focus:border-accent"
             >
               <option value="">All genres</option>
               {genres.map((g) => (
@@ -93,7 +93,7 @@ export function MovieExplorer({ initialMovies, genres }: MovieExplorerProps) {
               value={date}
               onChange={(e) => setDate(e.target.value)}
               aria-label="Filter by showtime date"
-              className="rounded-xl border border-line bg-bg px-3 py-2.5 text-sm text-ink outline-none focus:border-accent"
+              className="rounded-lg border border-line bg-bg px-3 py-2.5 text-sm text-ink outline-none focus:border-accent"
             />
             {(query || genre || date) && (
               <button
@@ -103,7 +103,7 @@ export function MovieExplorer({ initialMovies, genres }: MovieExplorerProps) {
                   setGenre('');
                   setDate('');
                 }}
-                className="rounded-xl border border-line px-3 text-sm text-muted hover:border-accent hover:text-accent"
+                className="rounded-lg border border-line px-3 text-sm text-muted transition-colors hover:border-accent hover:text-ink"
               >
                 Clear
               </button>
@@ -117,10 +117,10 @@ export function MovieExplorer({ initialMovies, genres }: MovieExplorerProps) {
               key={g || 'all'}
               type="button"
               onClick={() => setGenre(g)}
-              className={`rounded-full px-3 py-1 text-xs font-medium transition ${
+              className={`rounded-lg border px-3 py-1.5 text-xs transition-colors ${
                 genre === g
-                  ? 'bg-accent text-white'
-                  : 'bg-surface-alt text-muted hover:text-ink'
+                  ? 'border-accent bg-accent-soft text-accent-strong'
+                  : 'border-line bg-bg text-muted hover:text-ink'
               }`}
             >
               {g || 'All'}
@@ -130,16 +130,16 @@ export function MovieExplorer({ initialMovies, genres }: MovieExplorerProps) {
       </div>
 
       <div className="mb-3 flex items-center justify-between">
-        <h2 className="font-display text-2xl font-bold text-ink">Now Showing</h2>
-        <span className="text-sm text-muted">
-          {loading ? 'Filtering...' : `${movies.length} ${movies.length === 1 ? 'movie' : 'movies'}`}
+        <h2 className="font-display text-2xl font-medium text-ink">Now showing</h2>
+        <span className="text-sm text-muted tabular-nums">
+          {loading ? 'Filtering' : `${movies.length} ${movies.length === 1 ? 'movie' : 'movies'}`}
         </span>
       </div>
 
       {movies.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-line bg-surface p-12 text-center">
-          <p className="font-display text-lg font-semibold text-ink">No movies match your filters</p>
-          <p className="mt-1 text-sm text-muted">Try a different title, genre, or showtime date.</p>
+        <div className="rounded-xl border border-dashed border-line bg-surface p-12 text-center">
+          <p className="font-display text-lg font-medium text-ink">No movies match your filters</p>
+          <p className="mt-1 text-sm text-muted">Try a different title, genre, or showtime date</p>
         </div>
       ) : (
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">

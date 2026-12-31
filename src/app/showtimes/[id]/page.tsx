@@ -30,7 +30,7 @@ export default async function ShowtimeBookingPage({
         <Link href={`/movies/${showtime.movie.id}`} className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-accent">
           ← Back to {showtime.movie.title}
         </Link>
-        <h1 className="font-display text-3xl font-bold text-ink sm:text-4xl">
+        <h1 className="font-display text-3xl font-medium text-ink sm:text-4xl">
           {showtime.movie.title}
         </h1>
         <p className="text-sm text-muted">

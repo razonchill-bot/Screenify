@@ -129,13 +129,13 @@ export function BookingBoard({ showtimeId, user }: BookingBoardProps) {
   }
 
   if (loading && !data) {
-    return <div className="rounded-2xl border border-line bg-surface p-12 text-center text-muted">Loading seat map...</div>;
+    return <div className="rounded-xl border border-line bg-surface p-12 text-center text-muted">Loading seat map</div>;
   }
   if (!data) {
     return (
-      <div className="rounded-2xl border border-line bg-surface p-12 text-center">
-        <p className="text-muted">{error ?? 'Seat map unavailable.'}</p>
-        <button type="button" onClick={loadSeats} className="mt-4 rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-white">
+      <div className="rounded-xl border border-line bg-surface p-12 text-center">
+        <p className="text-muted">{error ?? 'Seat map unavailable'}</p>
+        <button type="button" onClick={loadSeats} className="mt-4 rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white">
           Retry
         </button>
       </div>
@@ -146,11 +146,11 @@ export function BookingBoard({ showtimeId, user }: BookingBoardProps) {
     <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
       <div className="space-y-4">
         <div className="flex items-center justify-between">
-          <h2 className="font-display text-xl font-bold text-ink">Choose your seats</h2>
+          <h2 className="font-display text-xl font-medium text-ink">Choose your seats</h2>
           <button
             type="button"
             onClick={loadSeats}
-            className="text-xs font-medium text-accent hover:underline"
+            className="text-xs text-accent-strong transition-colors hover:text-ink"
           >
             Refresh availability
           </button>
@@ -163,13 +163,13 @@ export function BookingBoard({ showtimeId, user }: BookingBoardProps) {
         />
       </div>
 
-      <aside className="h-fit rounded-2xl border border-line bg-surface p-5 shadow-sm sm:p-6">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Booking Summary</p>
-        <h3 className="mt-1 font-display text-xl font-bold text-ink">{data.showtime.movie.title}</h3>
+      <aside className="h-fit rounded-xl border border-line bg-surface p-5 sm:p-6">
+        <p className="text-xs text-accent-strong">Booking summary</p>
+        <h3 className="mt-2 font-display text-xl font-medium text-ink">{data.showtime.movie.title}</h3>
         <p className="mt-1 text-sm text-muted">{formatShowtime(data.showtime.startsAt)}</p>
         <p className="text-xs text-muted">{data.showtime.hall} · {data.showtime.movie.durationMins} min</p>
 
-        <div className="my-5 border-t border-dashed border-line" />
+        <div className="ticket-perforation my-5 h-3 border-t border-dashed border-line" aria-hidden="true" />
 
         {seatEntries.length === 0 ? (
           <p className="rounded-xl bg-surface-alt p-4 text-center text-sm text-muted">
@@ -185,14 +185,12 @@ export function BookingBoard({ showtimeId, user }: BookingBoardProps) {
                   className="flex items-center justify-between gap-2 rounded-xl border border-line bg-bg px-3 py-2"
                 >
                   <div>
-                    <p className="text-sm font-bold text-ink">Seat {seatLabel}</p>
+                    <p className="text-sm font-medium text-ink tabular-nums">Seat {seatLabel}</p>
                     <p className="text-[11px] text-muted">{isVip ? 'VIP row' : 'Standard row'}</p>
                   </div>
                   <div className="flex items-center gap-2">
                     {isVip ? (
-                      <span className="rounded-md bg-accent-soft px-2 py-1 text-xs font-semibold text-accent-strong">
-                        VIP
-                      </span>
+                      <span className="rounded-md px-2 py-1 text-xs text-accent-strong">VIP</span>
                     ) : (
                       <select
                         value={tier}
@@ -206,7 +204,7 @@ export function BookingBoard({ showtimeId, user }: BookingBoardProps) {
                         <option value="CHILD">Child</option>
                       </select>
                     )}
-                    <span className="w-20 text-right text-sm font-semibold text-ink">
+                    <span className="w-20 text-right text-sm text-ink tabular-nums">
                       {formatPrice(TIER_PRICES[tier].priceCents)}
                     </span>
                   </div>
@@ -219,22 +217,22 @@ export function BookingBoard({ showtimeId, user }: BookingBoardProps) {
         <div className="mt-5 flex items-center justify-between border-t border-line pt-4">
           <div>
             <p className="text-xs text-muted">{seatEntries.length} tickets · Simulated payment</p>
-            <p className="font-display text-2xl font-bold text-ink">{formatPrice(totalCents)}</p>
+            <p className="font-display text-2xl font-medium text-ink tabular-nums">{formatPrice(totalCents)}</p>
           </div>
         </div>
 
         {error && (
-          <p role="alert" className="mt-4 rounded-xl border border-red-400/50 bg-red-500/10 px-3 py-2 text-xs text-red-600 dark:text-red-300">
+          <p role="alert" className="mt-4 rounded-lg border border-red-400/50 bg-red-500/10 px-3 py-2 text-xs text-red-600 dark:text-red-300">
             {error}
           </p>
         )}
 
         {!user && (
-          <p className="mt-4 rounded-xl bg-accent-soft px-3 py-2 text-xs text-accent-strong">
-            <Link href={`/login?next=${encodeURIComponent(`/showtimes/${showtimeId}`)}`} className="font-semibold underline">
+          <p className="mt-4 rounded-lg bg-accent-soft px-3 py-2 text-xs text-accent-strong">
+            <Link href={`/login?next=${encodeURIComponent(`/showtimes/${showtimeId}`)}`} className="font-medium underline">
               Sign in
             </Link>{' '}
-            to confirm your booking.
+            to confirm your booking
           </p>
         )}
 
@@ -242,12 +240,12 @@ export function BookingBoard({ showtimeId, user }: BookingBoardProps) {
           type="button"
           disabled={seatEntries.length === 0 || submitting}
           onClick={confirmBooking}
-          className="mt-5 w-full rounded-xl bg-accent py-3 text-sm font-bold text-white transition hover:bg-accent-strong disabled:cursor-not-allowed disabled:opacity-40"
+          className="mt-5 w-full rounded-lg bg-accent py-3 text-sm font-medium text-white transition-colors hover:bg-accent-strong disabled:cursor-not-allowed disabled:opacity-40"
         >
-          {submitting ? 'Confirming...' : user ? 'Confirm & Pay (Simulated)' : 'Sign in to Book'}
+          {submitting ? 'Confirming' : user ? 'Confirm booking (simulated)' : 'Sign in to book'}
         </button>
         <p className="mt-2 text-center text-[11px] text-muted">
-          Price is verified on the server · No real payment is charged
+          Price verified on the server · No real payment is charged
         </p>
       </aside>
     </div>

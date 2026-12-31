@@ -56,17 +56,17 @@ export function ETicket({ booking }: { booking: BookingRecord }) {
   }
 
   return (
-    <div className="rounded-2xl border border-line bg-surface p-5 sm:p-6">
+    <div className="rounded-xl border border-line bg-surface p-5 sm:p-6">
       <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-1.5">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Your eTicket</p>
-          <p className="font-display text-2xl font-bold text-ink">{booking.showtime.movie.title}</p>
+          <p className="text-xs text-accent-strong">Your eTicket</p>
+          <p className="font-display text-2xl font-medium text-ink">{booking.showtime.movie.title}</p>
           <p className="text-sm text-muted">{formatShowtime(booking.showtime.startsAt)}</p>
           <p className="text-sm text-muted">
             {booking.showtime.hall} · Seats{' '}
-            <strong className="text-ink">{booking.seats.map((s) => s.seatLabel).join(', ')}</strong>
+            <span className="font-medium text-ink">{booking.seats.map((s) => s.seatLabel).join(', ')}</span>
           </p>
-          <p className="pt-2 font-mono text-lg font-bold tracking-wider text-accent-strong">
+          <p className="pt-2 font-mono text-lg text-accent-strong tabular-nums">
             {booking.bookingCode}
           </p>
         </div>
@@ -74,27 +74,28 @@ export function ETicket({ booking }: { booking: BookingRecord }) {
         <div className="flex flex-col items-center gap-2">
           {qrDataUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={qrDataUrl} alt="Booking QR code" className="h-36 w-36 rounded-xl bg-white p-2" />
+            <img src={qrDataUrl} alt="Booking QR code" className="h-36 w-36 rounded-lg bg-white p-2" />
           ) : (
-            <div className="h-36 w-36 rounded-xl bg-surface-alt" />
+            <div className="h-36 w-36 rounded-lg bg-surface-alt" />
           )}
           <span className="text-[11px] text-muted">Scan at entrance</span>
         </div>
       </div>
 
-      <div className="mt-5 flex flex-wrap gap-2 border-t border-dashed border-line pt-4">
+      <div className="ticket-perforation mt-5 h-3 border-t border-dashed border-line" aria-hidden="true" />
+      <div className="flex flex-wrap gap-2 pt-4">
         <button
           type="button"
           onClick={downloadTicket}
           disabled={!qrSvg}
-          className="rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-accent-strong disabled:opacity-50"
+          className="rounded-lg bg-accent px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-accent-strong disabled:opacity-50"
         >
           Download eTicket (SVG)
         </button>
         <button
           type="button"
           onClick={() => window.print()}
-          className="rounded-xl border border-line px-4 py-2.5 text-sm font-semibold text-ink transition hover:border-accent"
+          className="rounded-lg border border-line px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:border-accent"
         >
           Print / Save PDF
         </button>

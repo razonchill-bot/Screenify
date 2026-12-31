@@ -25,21 +25,19 @@ export function SeatMap({ layout, bookedSeats, selected, onToggleSeat }: SeatMap
   const booked = new Set(bookedSeats);
 
   return (
-    <div className="rounded-2xl border border-line bg-surface p-4 sm:p-6">
+    <div className="rounded-xl border border-line bg-surface p-4 sm:p-6">
       {/* Screen indicator */}
       <div className="mb-8 flex flex-col items-center">
-        <div className="h-2 w-4/5 max-w-md rounded-t-full bg-gradient-to-r from-transparent via-accent to-transparent opacity-80" />
-        <span className="mt-2 text-[11px] font-semibold uppercase tracking-[0.3em] text-muted">
-          Screen
-        </span>
+        <div className="h-1 w-4/5 max-w-md rounded-full bg-accent/60" />
+        <span className="mt-3 text-xs text-muted">Screen</span>
       </div>
 
       <div className="space-y-2 overflow-x-auto pb-2">
         {layout.map((row) => (
           <div key={row.row} className="flex min-w-[520px] items-center justify-center gap-2">
             <span
-              className={`w-6 text-center text-xs font-bold ${
-                row.tier === 'VIP' ? 'text-accent' : 'text-muted'
+              className={`w-6 text-center text-xs font-medium tabular-nums ${
+                row.tier === 'VIP' ? 'text-accent-strong' : 'text-muted'
               }`}
             >
               {row.row}
@@ -56,10 +54,10 @@ export function SeatMap({ layout, bookedSeats, selected, onToggleSeat }: SeatMap
                 const stateClasses = isBooked
                   ? 'border-line bg-surface-alt text-muted/50 line-through cursor-not-allowed'
                   : isSelected
-                    ? 'border-accent bg-accent text-white shadow-md scale-105'
+                    ? 'border-accent bg-accent text-white'
                     : isVip
-                      ? 'border-accent/50 bg-accent-soft/50 text-ink hover:border-accent'
-                      : 'border-line bg-bg text-ink hover:border-accent hover:bg-accent-soft/40';
+                      ? 'border-accent/40 bg-accent-soft/50 text-ink hover:border-accent'
+                      : 'border-line bg-bg text-ink hover:border-accent';
 
                 return (
                   <button
@@ -70,7 +68,7 @@ export function SeatMap({ layout, bookedSeats, selected, onToggleSeat }: SeatMap
                     aria-label={`Seat ${seat.label}, ${isBooked ? 'booked' : isSelected ? 'selected' : 'available'}${isVip ? ', VIP row' : ''}`}
                     aria-pressed={isSelected}
                     title={isBooked ? `Seat ${seat.label} is already booked` : `Seat ${seat.label}`}
-                    className={`flex h-9 w-9 items-center justify-center rounded-lg border text-xs font-semibold transition ${aisle} ${stateClasses}`}
+                    className={`flex h-9 w-9 items-center justify-center rounded-lg border text-xs font-medium tabular-nums transition-colors ${aisle} ${stateClasses}`}
                   >
                     {seat.label.slice(1)}
                   </button>
@@ -78,8 +76,8 @@ export function SeatMap({ layout, bookedSeats, selected, onToggleSeat }: SeatMap
               })}
             </div>
             <span
-              className={`w-6 text-center text-xs font-bold ${
-                row.tier === 'VIP' ? 'text-accent' : 'text-muted'
+              className={`w-6 text-center text-xs font-medium tabular-nums ${
+                row.tier === 'VIP' ? 'text-accent-strong' : 'text-muted'
               }`}
             >
               {row.row}
@@ -100,7 +98,7 @@ export function SeatMap({ layout, bookedSeats, selected, onToggleSeat }: SeatMap
           <span className="h-4 w-4 rounded border border-line bg-surface-alt line-through" /> Booked
         </span>
         <span className="flex items-center gap-2">
-          <span className="h-4 w-4 rounded border border-accent/50 bg-accent-soft/60" /> VIP row (A–B)
+          <span className="h-4 w-4 rounded border border-accent/40 bg-accent-soft/60" /> VIP row A–B
         </span>
       </div>
     </div>
