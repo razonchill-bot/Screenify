@@ -1,11 +1,10 @@
-﻿# AI Disclosure / Logs - Screenify
+﻿# AI Disclosure — Screenify (PULZ'27)
 
-This folder contains AI assistance disclosure for the PULZ'27 submission.
+- **AI Tool:** OpenCode (AI coding agent; model Big Pickle)
+- **Date:** 2026-12-31
+- **Permitted uses:** brainstorming, project architecture/scaffolding planning, code implementation assistance, text content generation, QA/debugging
+- **Full transcript:** [`AI_Chat_Transcript.md`](./AI_Chat_Transcript.md)
 
-- Tool: OpenCode (AI coding agent)
-- Purpose: brainstorming, project scaffolding/architecture planning, code generation assistance, debugging/QA
-- Full conversation transcript should be exported and added to this folder before submission.
+No pre-made templates, drag-and-drop builders, or full-app AI generators (Lovable, Bolt.new, v0, Replit Agent) were used. All application code, database schema, and SVG poster artwork are original for this submission.
 
-## Notes
-- Project name: Screenify
-- Stack: Next.js (App Router) + TypeScript + Tailwind CSS + Prisma + SQLite (dev) / PostgreSQL-ready + Next.js Route Handlers
+Before final submission: ensure the full shareable chat link/transcript from your AI tool is also included here if your export differs from the attached transcript.
