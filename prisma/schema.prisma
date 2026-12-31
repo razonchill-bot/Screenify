@@ -1,0 +1,80 @@
+// Screenify relational database schema (SQLite for local/demo deployment).
+// To migrate to PostgreSQL later, change provider to "postgresql" and DATABASE_URL.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String    @id @default(cuid())
+  name         String
+  email        String    @unique
+  passwordHash String
+  role         String    @default("USER") // "USER" | "ADMIN"
+  createdAt    DateTime  @default(now())
+  bookings     Booking[]
+}
+
+model Movie {
+  id           String     @id @default(cuid())
+  title        String
+  description  String
+  genre        String
+  durationMins Int
+  posterUrl    String
+  language     String     @default("English")
+  rating       String     @default("PG")
+  releaseYear  Int?
+  featured     Boolean    @default(false)
+  createdAt    DateTime   @default(now())
+  showtimes    Showtime[]
+}
+
+model Showtime {
+  id        String        @id @default(cuid())
+  movieId   String
+  startsAt  DateTime
+  hall      String        @default("Main Hall")
+  createdAt DateTime      @default(now())
+  movie     Movie         @relation(fields: [movieId], references: [id], onDelete: Cascade)
+  bookings  Booking[]
+  seats     BookingSeat[]
+
+  @@index([movieId, startsAt])
+}
+
+model Booking {
+  id            String        @id @default(cuid())
+  bookingCode   String        @unique
+  userId        String
+  showtimeId    String
+  totalCents    Int
+  status        String        @default("CONFIRMED")
+  paymentMethod String        @default("SIMULATED")
+  createdAt     DateTime      @default(now())
+  user          User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  showtime      Showtime      @relation(fields: [showtimeId], references: [id], onDelete: Cascade)
+  seats         BookingSeat[]
+
+  @@index([userId, createdAt])
+}
+
+model BookingSeat {
+  id         String   @id @default(cuid())
+  bookingId  String
+  showtimeId String
+  seatLabel  String   // e.g. "A1"
+  tier       String   // "VIP" | "ADULT" | "CHILD"
+  priceCents Int
+  booking    Booking  @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  showtime   Showtime @relation(fields: [showtimeId], references: [id], onDelete: Cascade)
+
+  // Database-level guarantee that a seat can only be booked once per showtime.
+  @@unique([showtimeId, seatLabel])
+  @@index([bookingId])
+}

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2a1220"/>
+      <stop offset="55%" stop-color="#7b2d5b"/>
+      <stop offset="100%" stop-color="#ffb703"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#bg)"/>
+  <circle cx="300" cy="210" r="105" fill="#ffb703" opacity="0.25"/>
+            <path d="M220 250 h160 v55 a80 80 0 0 1 -160 0Z" fill="#ffd6a5"/>
+            <path d="M380 260 q45 0 45 30 t-45 30" fill="none" stroke="#ffd6a5" stroke-width="12"/>
+            <path d="M265 210 q-14 -20 0 -40 M305 205 q-14 -20 0 -40 M345 210 q-14 -20 0 -40" fill="none" stroke="#fff3b0" stroke-width="4" opacity="0.8"/>
+  <rect x="0" y="600" width="600" height="300" fill="#2a1220" opacity="0.88"/>
+  <text x="300" y="110" text-anchor="middle" fill="#e6d5c3" font-family="Georgia, serif" font-size="20" letter-spacing="8">SCREENIFY ORIGINAL</text>
+  <text x="300" y="710" text-anchor="middle" fill="#fff8ef" font-family="Georgia, serif" font-size="56" font-weight="bold" letter-spacing="3">STARLIGHT</text>
+  <text x="300" y="775" text-anchor="middle" fill="#fff8ef" font-family="Georgia, serif" font-size="56" font-weight="bold" letter-spacing="3">CAFÉ</text>
+  <line x1="190" y1="805" x2="410" y2="805" stroke="#ffb703" stroke-width="3"/>
+  <text x="300" y="845" text-anchor="middle" fill="#e6d5c3" font-family="Arial, sans-serif" font-size="17" letter-spacing="4">LOVE IS BREWED SLOWLY</text>
+</svg>
