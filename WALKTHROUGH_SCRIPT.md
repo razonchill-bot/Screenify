@@ -4,7 +4,7 @@ Record an **unedited** screen capture with voice narration (OBS / Windows Game B
 
 1. **0:00–0:30 — Home & catalog**
    - Open the live link. Show hero, movie posters, genres, durations.
-   - Use search ("Neon"), genre pill ("Sci-Fi"), and date filter; clear filters.
+   - Use search ("Inception"), genre pill ("Sci-Fi"), and date filter; clear filters.
    - Toggle Dark/Light mode in the navbar.
 
 2. **0:30–1:00 — Movie details & showtimes**

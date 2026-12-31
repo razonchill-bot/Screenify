@@ -28,8 +28,8 @@ console.log(`Testing Screenify at ${BASE}`);
 // 1. Catalog & search
 const catalog = await api('/api/movies');
 assert(catalog.status === 200 && catalog.data.movies.length >= 8, 'Movies catalog returns seeded movies');
-const search = await api('/api/movies?q=Neon');
-assert(search.status === 200 && search.data.movies.length === 1 && search.data.movies[0].title === 'Neon Alley', 'Title search filters movies');
+const search = await api('/api/movies?q=Inception');
+assert(search.status === 200 && search.data.movies.length === 1 && search.data.movies[0].title === 'Inception', 'Title search filters movies');
 
 // 2. Role enforcement: regular user cannot use admin endpoints
 const userLogin = await api('/api/auth/login', {

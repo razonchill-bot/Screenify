@@ -1,7 +1,8 @@
 /**
- * Generates original SVG poster artwork for the Screenify seed catalog.
+ * Generates original abstract/typographic SVG poster artwork for the Screenify
+ * seed catalog. These are original designs inspired by the films' themes —
+ * no copyrighted movie posters, stills, or actor likenesses are used.
  * Run with: node scripts/generate-posters.mjs
- * All artwork is procedurally generated for this project (no external assets).
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -9,103 +10,107 @@ import path from 'node:path';
 const OUT_DIR = path.join(process.cwd(), 'public', 'posters');
 fs.mkdirSync(OUT_DIR, { recursive: true });
 
+// Remove posters from previous catalogs so the folder stays clean.
+for (const file of fs.readdirSync(OUT_DIR)) {
+  if (file.endsWith('.svg')) fs.unlinkSync(path.join(OUT_DIR, file));
+}
+
 const posters = [
   {
-    file: 'midnight-orbit.svg',
-    title: ['MIDNIGHT', 'ORBIT'],
-    tag: 'A JOURNEY BEYOND THE DARK',
-    c1: '#0b1026', c2: '#3a1c71', c3: '#d76d77',
-    shape: `<circle cx="300" cy="250" r="128" fill="none" stroke="#ffd166" stroke-width="2" opacity="0.7"/>
-            <ellipse cx="300" cy="250" rx="210" ry="56" fill="none" stroke="#ffd166" stroke-width="3" opacity="0.55" transform="rotate(-24 300 250)"/>
-            <circle cx="300" cy="250" r="62" fill="#ffd166" opacity="0.9"/>
-            <circle cx="150" cy="110" r="3" fill="#fff"/><circle cx="470" cy="140" r="2" fill="#fff"/>
-            <circle cx="430" cy="360" r="3" fill="#fff"/><circle cx="120" cy="330" r="2" fill="#fff"/>`,
+    file: 'inception.svg',
+    title: ['INCEPTION'],
+    tag: 'DREAMS WITHIN DREAMS',
+    c1: '#0b1520', c2: '#1f4256', c3: '#7aa6b8',
+    shape: `<path d="M80 470 L300 120 L520 470Z" fill="none" stroke="#d8e6ec" stroke-width="3" opacity="0.65"/>
+            <path d="M140 470 L300 215 L460 470Z" fill="none" stroke="#d8e6ec" stroke-width="2" opacity="0.45"/>
+            <path d="M200 470 L300 310 L400 470Z" fill="none" stroke="#d8e6ec" stroke-width="2" opacity="0.35"/>
+            <rect x="0" y="470" width="600" height="130" fill="#091119" opacity="0.8"/>`,
   },
   {
-    file: 'the-last-monsoon.svg',
-    title: ['THE LAST', 'MONSOON'],
-    tag: 'EVERY STORM REMEMBERS',
-    c1: '#0e2a33', c2: '#145374', c3: '#56c596',
-    shape: `<path d="M0 350 Q150 260 300 330 T600 300 L600 600 L0 600Z" fill="#0b1d26" opacity="0.75"/>
-            <path d="M0 410 Q180 330 360 400 T600 370 L600 600 L0 600Z" fill="#08161d" opacity="0.85"/>
-            <g stroke="#a8e6cf" stroke-width="2" opacity="0.6">
-              <line x1="120" y1="60" x2="95" y2="160"/><line x1="220" y1="40" x2="195" y2="150"/>
-              <line x1="340" y1="70" x2="315" y2="170"/><line x1="450" y1="45" x2="425" y2="155"/>
-              <line x1="520" y1="90" x2="495" y2="190"/>
+    file: 'the-dark-knight.svg',
+    title: ['THE DARK', 'KNIGHT'],
+    tag: 'WHY SO SERIOUS?',
+    c1: '#0a0c11', c2: '#1f2b3a', c3: '#4b6275',
+    shape: `<circle cx="300" cy="255" r="130" fill="#0a0c11" opacity="0.85"/>
+            <path d="M220 210 L260 235 L300 175 L340 235 L380 210 L365 290 L300 355 L235 290Z" fill="#1c2836" stroke="#8fa7bd" stroke-width="3"/>
+            <path d="M60 430 Q300 350 540 430 L540 600 L60 600Z" fill="#07090d" opacity="0.9"/>
+            <path d="M120 110 L160 90 M460 100 L500 120" stroke="#c9d6e2" stroke-width="2" opacity="0.5"/>`,
+  },
+  {
+    file: 'interstellar.svg',
+    title: ['INTERSTELLAR'],
+    tag: 'MANKIND WAS BORN ON EARTH',
+    c1: '#05070d', c2: '#162138', c3: '#5c7499',
+    shape: `<circle cx="300" cy="250" r="120" fill="#0a0d16" stroke="#e2c994" stroke-width="5"/>
+            <ellipse cx="300" cy="250" rx="235" ry="58" fill="none" stroke="#e2c994" stroke-width="4" opacity="0.8" transform="rotate(-18 300 250)"/>
+            <ellipse cx="300" cy="250" rx="235" ry="58" fill="none" stroke="#a9c4e8" stroke-width="2" opacity="0.4" transform="rotate(32 300 250)"/>
+            <circle cx="140" cy="105" r="2.5" fill="#fff"/><circle cx="480" cy="130" r="2" fill="#fff"/>
+            <circle cx="445" cy="370" r="3" fill="#fff"/><circle cx="115" cy="340" r="2" fill="#fff"/>`,
+  },
+  {
+    file: 'across-the-spider-verse.svg',
+    title: ['ACROSS THE', 'SPIDER-VERSE'],
+    tag: 'EVERY UNIVERSE HAS A HERO',
+    c1: '#170526', c2: '#6b0f6e', c3: '#ff3d7f',
+    shape: `<circle cx="300" cy="250" r="130" fill="none" stroke="#22e3ff" stroke-width="3" opacity="0.7"/>
+            <circle cx="300" cy="250" r="95" fill="none" stroke="#ff3d7f" stroke-width="5" opacity="0.8"/>
+            <path d="M170 250 L430 250 M300 120 L300 380 M205 155 L395 345 M395 155 L205 345" stroke="#ffe347" stroke-width="2" opacity="0.6"/>
+            <path d="M235 210 L300 175 L365 210 L355 285 L300 330 L245 285Z" fill="#12041d" stroke="#ff3d7f" stroke-width="4"/>`,
+  },
+  {
+    file: 'parasite.svg',
+    title: ['PARASITE'],
+    tag: 'ACT LIKE YOU OWN THE PLACE',
+    c1: '#101410', c2: '#2b3a2b', c3: '#7d8c62',
+    shape: `<rect x="90" y="110" width="420" height="280" fill="none" stroke="#c8d3b8" stroke-width="3"/>
+            <rect x="130" y="150" width="340" height="200" fill="#0d110d" stroke="#c8d3b8" stroke-width="2"/>
+            <rect x="175" y="190" width="250" height="120" fill="#1b241a" stroke="#c8d3b8" stroke-width="2"/>
+            <line x1="90" y1="470" x2="510" y2="470" stroke="#c8d3b8" stroke-width="2" opacity="0.7"/>
+            <line x1="300" y1="110" x2="300" y2="470" stroke="#c8d3b8" stroke-width="2" opacity="0.5"/>
+            <g fill="#c8d3b8" opacity="0.7"><rect x="250" y="380" width="14" height="20"/><rect x="280" y="380" width="14" height="20"/><rect x="310" y="380" width="14" height="20"/><rect x="340" y="380" width="14" height="20"/></g>`,
+  },
+  {
+    file: 'oppenheimer.svg',
+    title: ['OPPENHEIMER'],
+    tag: 'THE WORLD FOREVER CHANGES',
+    c1: '#1b0e07', c2: '#7a2f10', c3: '#f08a24',
+    shape: `<circle cx="300" cy="230" r="145" fill="#ffb347" opacity="0.22"/>
+            <circle cx="300" cy="230" r="95" fill="#ffd27d" opacity="0.35"/>
+            <circle cx="300" cy="230" r="42" fill="#fff1c9" opacity="0.85"/>
+            <g stroke="#ffb347" stroke-width="2" opacity="0.6">
+              <line x1="300" y1="60" x2="300" y2="140"/><line x1="300" y1="320" x2="300" y2="400"/>
+              <line x1="130" y1="230" x2="210" y2="230"/><line x1="390" y1="230" x2="470" y2="230"/>
+              <line x1="180" y1="110" x2="235" y2="165"/><line x1="365" y1="295" x2="420" y2="350"/>
+              <line x1="420" y1="110" x2="365" y2="165"/><line x1="235" y1="295" x2="180" y2="350"/>
             </g>`,
   },
   {
-    file: 'neon-alley.svg',
-    title: ['NEON', 'ALLEY'],
-    tag: 'THE CITY NEVER SLEEPS',
-    c1: '#14071f', c2: '#4a0e4e', c3: '#ff2a85',
-    shape: `<rect x="60" y="90" width="100" height="330" fill="#1b0b2e" stroke="#ff2a85" stroke-width="3"/>
-            <rect x="440" y="70" width="100" height="350" fill="#1b0b2e" stroke="#00e5ff" stroke-width="3"/>
-            <path d="M160 420 L440 420 L600 600 L0 600Z" fill="#0d0518"/>
-            <g opacity="0.75">
-              <rect x="180" y="170" width="240" height="8" fill="#00e5ff"/>
-              <rect x="210" y="210" width="180" height="8" fill="#ff2a85"/>
-              <rect x="170" y="250" width="260" height="8" fill="#ffd166"/>
-            </g>`,
+    file: 'la-la-land.svg',
+    title: ['LA LA LAND'],
+    tag: 'HERE’S TO THE FOOLS WHO DREAM',
+    c1: '#1a1c4a', c2: '#5b3c8c', c3: '#f4a259',
+    shape: `<circle cx="300" cy="220" r="105" fill="#ffd166" opacity="0.85"/>
+            <path d="M0 360 Q150 310 300 360 T600 360 L600 600 L0 600Z" fill="#242056"/>
+            <path d="M180 315 L300 225 L420 315Z" fill="#3a2d75"/>
+            <rect x="285" y="305" width="30" height="110" fill="#19163d"/>
+            <g fill="#fff3b0" opacity="0.85"><circle cx="110" cy="120" r="3"/><circle cx="470" cy="90" r="3"/><circle cx="510" cy="230" r="2"/><circle cx="90" cy="240" r="2"/></g>`,
   },
   {
-    file: 'paper-cranes.svg',
-    title: ['PAPER', 'CRANES'],
-    tag: 'SMALL WINGS, BIG DREAMS',
-    c1: '#fdf6e3', c2: '#ffd166', c3: '#f4978e',
-    shape: `<circle cx="300" cy="240" r="120" fill="#fff8e7" opacity="0.85"/>
-            <path d="M180 250 L300 190 L420 250 L300 310Z" fill="#ef6f6c" opacity="0.9"/>
-            <path d="M230 180 L300 130 L370 180 L300 215Z" fill="#457b9d" opacity="0.85"/>
-            <path d="M260 330 L320 290 L380 330 L320 365Z" fill="#2a9d8f" opacity="0.8"/>`,
-    darkText: true,
-  },
-  {
-    file: 'echoes-of-kandy.svg',
-    title: ['ECHOES OF', 'KANDY'],
-    tag: 'SOME SECRETS HAVE TEETH',
-    c1: '#101c16', c2: '#1d4334', c3: '#c9a227',
-    shape: `<circle cx="300" cy="250" r="110" fill="none" stroke="#c9a227" stroke-width="4" opacity="0.8"/>
-            <circle cx="300" cy="250" r="78" fill="none" stroke="#c9a227" stroke-width="2" opacity="0.55"/>
-            <path d="M180 380 Q300 120 420 380" fill="none" stroke="#e9c46a" stroke-width="5" opacity="0.7"/>
-            <path d="M210 380 Q300 170 390 380" fill="none" stroke="#e9c46a" stroke-width="2" opacity="0.55"/>`,
-  },
-  {
-    file: 'quantum-heist.svg',
-    title: ['QUANTUM', 'HEIST'],
-    tag: 'STEAL TIME. LEAVE NO TRACE.',
-    c1: '#08131f', c2: '#0f4c5c', c3: '#28e0c6',
-    shape: `<g stroke="#28e0c6" stroke-width="2" fill="none" opacity="0.65">
-              <rect x="150" y="130" width="300" height="220"/>
-              <rect x="190" y="170" width="220" height="140"/>
-              <rect x="230" y="210" width="140" height="60"/>
-            </g>
-            <circle cx="300" cy="240" r="28" fill="#28e0c6" opacity="0.9"/>
-            <path d="M60 430 H540" stroke="#28e0c6" stroke-width="2" opacity="0.4"/>`,
-  },
-  {
-    file: 'starlight-cafe.svg',
-    title: ['STARLIGHT', 'CAFÉ'],
-    tag: 'LOVE IS BREWED SLOWLY',
-    c1: '#2a1220', c2: '#7b2d5b', c3: '#ffb703',
-    shape: `<circle cx="300" cy="210" r="105" fill="#ffb703" opacity="0.25"/>
-            <path d="M220 250 h160 v55 a80 80 0 0 1 -160 0Z" fill="#ffd6a5"/>
-            <path d="M380 260 q45 0 45 30 t-45 30" fill="none" stroke="#ffd6a5" stroke-width="12"/>
-            <path d="M265 210 q-14 -20 0 -40 M305 205 q-14 -20 0 -40 M345 210 q-14 -20 0 -40" fill="none" stroke="#fff3b0" stroke-width="4" opacity="0.8"/>`,
-  },
-  {
-    file: 'wild-horizon.svg',
-    title: ['WILD', 'HORIZON'],
-    tag: 'BEYOND THE LAST MAP',
-    c1: '#2b170e', c2: '#b5502a', c3: '#f4a261',
-    shape: `<circle cx="300" cy="220" r="95" fill="#ffd166" opacity="0.9"/>
-            <path d="M0 340 L140 220 L260 340 L390 190 L600 340 L600 600 L0 600Z" fill="#4a2511" opacity="0.9"/>
-            <path d="M0 400 L180 300 L330 420 L480 290 L600 400 L600 600 L0 600Z" fill="#2b140a"/>`,
+    file: 'dune-part-two.svg',
+    title: ['DUNE: PART TWO'],
+    tag: 'LONG LIVE THE FIGHTERS',
+    c1: '#2b170b', c2: '#a65d2a', c3: '#f0b96b',
+    shape: `<circle cx="300" cy="210" r="110" fill="#ffcf87" opacity="0.9"/>
+            <path d="M0 330 Q160 250 300 320 T600 300 L600 600 L0 600Z" fill="#8c4a20" opacity="0.9"/>
+            <path d="M0 400 Q180 330 340 410 T600 380 L600 600 L0 600Z" fill="#4d2610"/>
+            <path d="M250 380 Q300 340 350 380" fill="none" stroke="#f6d5a3" stroke-width="3" opacity="0.7"/>`,
   },
 ];
 
 for (const p of posters) {
-  const ink = p.darkText ? '#2b1d16' : '#fff8ef';
-  const subInk = p.darkText ? '#6b4f3a' : '#e6d5c3';
+  const ink = '#fff8ef';
+  const subInk = '#e6d5c3';
+  const titleY = p.title.length === 1 ? 725 : 700;
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
@@ -116,12 +121,11 @@ for (const p of posters) {
   </defs>
   <rect width="600" height="900" fill="url(#bg)"/>
   ${p.shape}
-  <rect x="0" y="600" width="600" height="300" fill="${p.c1}" opacity="0.88"/>
-  <text x="300" y="110" text-anchor="middle" fill="${subInk}" font-family="Georgia, serif" font-size="20" letter-spacing="8">SCREENIFY ORIGINAL</text>
-  <text x="300" y="710" text-anchor="middle" fill="${ink}" font-family="Georgia, serif" font-size="56" font-weight="bold" letter-spacing="3">${p.title[0]}</text>
-  <text x="300" y="775" text-anchor="middle" fill="${ink}" font-family="Georgia, serif" font-size="56" font-weight="bold" letter-spacing="3">${p.title[1]}</text>
+  <rect x="0" y="600" width="600" height="300" fill="${p.c1}" opacity="0.9"/>
+  <text x="300" y="100" text-anchor="middle" fill="${subInk}" font-family="Georgia, serif" font-size="18" letter-spacing="8">SCREENIFY CINEMA</text>
+  ${p.title.map((line, i) => `<text x="300" y="${titleY + i * 64}" text-anchor="middle" fill="${ink}" font-family="Georgia, serif" font-size="${line.length > 12 ? 46 : 54}" font-weight="bold" letter-spacing="2">${line}</text>`).join('\n  ')}
   <line x1="190" y1="805" x2="410" y2="805" stroke="${p.c3}" stroke-width="3"/>
-  <text x="300" y="845" text-anchor="middle" fill="${subInk}" font-family="Arial, sans-serif" font-size="17" letter-spacing="4">${p.tag}</text>
+  <text x="300" y="848" text-anchor="middle" fill="${subInk}" font-family="Arial, sans-serif" font-size="15" letter-spacing="3">${p.tag}</text>
 </svg>`;
   fs.writeFileSync(path.join(OUT_DIR, p.file), svg, 'utf8');
 }

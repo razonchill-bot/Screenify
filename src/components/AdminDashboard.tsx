@@ -13,14 +13,14 @@ interface AdminShowtime {
 }
 
 const POSTER_OPTIONS = [
-  { value: '/posters/midnight-orbit.svg', label: 'Midnight Orbit' },
-  { value: '/posters/the-last-monsoon.svg', label: 'The Last Monsoon' },
-  { value: '/posters/neon-alley.svg', label: 'Neon Alley' },
-  { value: '/posters/paper-cranes.svg', label: 'Paper Cranes' },
-  { value: '/posters/echoes-of-kandy.svg', label: 'Echoes of Kandy' },
-  { value: '/posters/quantum-heist.svg', label: 'Quantum Heist' },
-  { value: '/posters/starlight-cafe.svg', label: 'Starlight Café' },
-  { value: '/posters/wild-horizon.svg', label: 'Wild Horizon' },
+  { value: '/posters/inception.svg', label: 'Inception' },
+  { value: '/posters/the-dark-knight.svg', label: 'The Dark Knight' },
+  { value: '/posters/interstellar.svg', label: 'Interstellar' },
+  { value: '/posters/across-the-spider-verse.svg', label: 'Across the Spider-Verse' },
+  { value: '/posters/parasite.svg', label: 'Parasite' },
+  { value: '/posters/oppenheimer.svg', label: 'Oppenheimer' },
+  { value: '/posters/la-la-land.svg', label: 'La La Land' },
+  { value: '/posters/dune-part-two.svg', label: 'Dune: Part Two' },
 ];
 
 /** Admin-only dashboard for adding movies and scheduling showtimes. */

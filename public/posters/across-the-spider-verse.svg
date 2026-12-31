@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#170526"/>
+      <stop offset="55%" stop-color="#6b0f6e"/>
+      <stop offset="100%" stop-color="#ff3d7f"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#bg)"/>
+  <circle cx="300" cy="250" r="130" fill="none" stroke="#22e3ff" stroke-width="3" opacity="0.7"/>
+            <circle cx="300" cy="250" r="95" fill="none" stroke="#ff3d7f" stroke-width="5" opacity="0.8"/>
+            <path d="M170 250 L430 250 M300 120 L300 380 M205 155 L395 345 M395 155 L205 345" stroke="#ffe347" stroke-width="2" opacity="0.6"/>
+            <path d="M235 210 L300 175 L365 210 L355 285 L300 330 L245 285Z" fill="#12041d" stroke="#ff3d7f" stroke-width="4"/>
+  <rect x="0" y="600" width="600" height="300" fill="#170526" opacity="0.9"/>
+  <text x="300" y="100" text-anchor="middle" fill="#e6d5c3" font-family="Georgia, serif" font-size="18" letter-spacing="8">SCREENIFY CINEMA</text>
+  <text x="300" y="700" text-anchor="middle" fill="#fff8ef" font-family="Georgia, serif" font-size="54" font-weight="bold" letter-spacing="2">ACROSS THE</text>
+  <text x="300" y="764" text-anchor="middle" fill="#fff8ef" font-family="Georgia, serif" font-size="54" font-weight="bold" letter-spacing="2">SPIDER-VERSE</text>
+  <line x1="190" y1="805" x2="410" y2="805" stroke="#ff3d7f" stroke-width="3"/>
+  <text x="300" y="848" text-anchor="middle" fill="#e6d5c3" font-family="Arial, sans-serif" font-size="15" letter-spacing="3">EVERY UNIVERSE HAS A HERO</text>
+</svg>
