@@ -34,6 +34,9 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
+### Live demo link
+A temporary public tunnel is running at **https://screenify-pulz27.loca.lt** (backed by the local SQLite database, available while this machine is online). For a permanent hosted deployment, deploy to Vercel/Render with a persistent PostgreSQL database: change `provider = "sqlite"` to `provider = "postgresql"` in `prisma/schema.prisma`, set `DATABASE_URL` and `AUTH_SECRET` in the host's environment, and run `npm run db:setup` (`prisma db push && npm run db:seed`).
+
 Production build:
 
 ```bash
