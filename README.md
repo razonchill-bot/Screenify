@@ -12,7 +12,7 @@
 | --- | --- |
 | Frontend | Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4 |
 | Backend | Next.js Route Handlers (`src/app/api/**`) — REST JSON API |
-| Database | SQLite via Prisma ORM 6 (schema can be switched to PostgreSQL by changing the datasource provider) |
+| Database | SQLite locally / PostgreSQL on Vercel (Neon), via Prisma ORM 6 — `postinstall` auto-selects `schema.postgres.prisma` when `DATABASE_URL` is a Postgres URL |
 | Authentication | bcryptjs password hashing + signed JWT (`jose`) in an httpOnly cookie |
 | Validation | Zod |
 | eTicket QR | `qrcode` (client-side SVG/Data URL generation) |
@@ -35,7 +35,14 @@ npm run dev
 Open [http://localhost:3000](http://localhost:3000).
 
 ### Live demo link
-A temporary public tunnel is running at **https://polite-paws-kiss-6vnw.loca.lt** (backed by the local SQLite database, available while this machine is online). If the tunnel expires, restart it with `npx localtunnel --port 3000` after `npm start`. For a permanent hosted deployment, deploy to Vercel/Render with a persistent PostgreSQL database: change `provider = "sqlite"` to `provider = "postgresql"` in `prisma/schema.prisma`, set `DATABASE_URL` and `AUTH_SECRET` in the host's environment, and run `npm run db:setup` (`prisma db push && npm run db:seed`).
+**https://screenify-rust.vercel.app** — permanent production deployment on Vercel backed by a persistent Neon PostgreSQL database (`DATABASE_URL` + `AUTH_SECRET` configured as Vercel environment variables).
+
+To reproduce the hosted setup:
+1. Import this GitHub repository into Vercel (or link with `vercel link` / `vercel git connect`).
+2. Provision a PostgreSQL database (e.g. the Neon Vercel Marketplace integration) and expose its connection string as `DATABASE_URL` for Production/Preview/Development.
+3. Generate a random `AUTH_SECRET` and add it as a Vercel secret for all environments.
+4. Run `npm run db:setup:postgres` once against that `DATABASE_URL` to create the tables and seed the catalog (`prisma generate --schema=prisma/schema.postgres.prisma && prisma db push --schema=prisma/schema.postgres.prisma && tsx prisma/seed.ts`).
+5. Verify with `BASE_URL=https://screenify-rust.vercel.app node scripts/smoke-test.mjs`.
 
 Production build:
 
@@ -48,7 +55,8 @@ Other scripts:
 
 | Script | Purpose |
 | --- | --- |
-| `npm run db:setup` | `prisma generate` + `prisma db push` + seed |
+| `npm run db:setup` | `prisma generate` + `prisma db push` + seed (SQLite local) |
+| `npm run db:setup:postgres` | `prisma db push` + seed using `prisma/schema.postgres.prisma` (hosted Postgres) |
 | `npm run db:seed` | Re-seed movies, showtimes, and demo accounts (idempotent) |
 | `npm run posters` | Download official poster images into `public/posters/` |
 | `npm run lint` | ESLint check |
@@ -102,7 +110,7 @@ Next.js Route Handlers  ──►  Auth / Role Guards (src/lib/auth.ts)
 Prisma ORM (src/lib/db.ts)
    │
    ▼
-SQLite database (prisma/dev.db)  ──►  unique (showtimeId, seatLabel) constraint
+Database (SQLite locally / PostgreSQL on Vercel) ──►  unique (showtimeId, seatLabel) constraint
 ```
 
 - **Server Components** read live data directly through Prisma for fast first paint.
@@ -239,5 +247,5 @@ AI assistance (OpenCode) was used for brainstorming, architecture planning, scaf
 - [x] `node scripts/smoke-test.mjs` passes all 18 assertions (auth, server-side role enforcement, admin creation, seat map, pricing accuracy, double-booking rejection, booking history, eTicket retrieval)
 - [x] Export full AI chat history into `AI_Logs/` (`AI_Chat_Transcript.md` + `AI_Disclosure.md`)
 - [x] Push to a public GitHub repository with incremental commits
-- [x] Temporary public live demo link (see above)
-- [ ] Permanent hosted deployment (e.g. Vercel + persistent database) and 3–5 minute unedited narrated walkthrough video (`WALKTHROUGH_SCRIPT.md`)
+- [x] Permanent hosted deployment on Vercel + Neon PostgreSQL (see Live demo link above); smoke test passes all 18 assertions against the live URL
+- [ ] 3–5 minute unedited narrated walkthrough video (`WALKTHROUGH_SCRIPT.md` provides the recording script)
