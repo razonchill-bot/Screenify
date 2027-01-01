@@ -12,7 +12,7 @@ import { TIER_PRICES } from '../src/lib/seats';
 const prisma = new PrismaClient();
 
 // Real feature films with accurate genre, runtime, release year, and rating.
-// Synopses are written originally for this project; posters are original abstract SVGs.
+// Synopses are original summaries; posters are official theatrical artwork credited in README.md.
 const MOVIES = [
   {
     title: 'Inception',
