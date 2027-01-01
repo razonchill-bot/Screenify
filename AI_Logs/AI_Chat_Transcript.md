@@ -141,6 +141,28 @@ Also noted user request to move active blocking work to background; background s
 
 - Updated `AI_Logs/AI_Chat_Transcript.md` and `AI_Logs/AI_Disclosure.md` to cover the full session through the Vercel deployment, corrected the disclosure to credit official TMDB posters, and provided recording guidance for the remaining unedited narrated walkthrough video.
 
+## Message 22 — User
+
+> where can i see the database
+
+## Message 23 — Assistant (Database viewing guidance)
+
+- Pointed to the hosted Neon Postgres store (`https://vercel.com/razon3/~/stores/integration/store_9GZbVtvTYR7yerhb`, also reachable via Vercel project → Storage → `screenify-db` → Open in Neon Console), with sample SQL queries for `Movie`, `Showtime`, `Booking`, and `BookingSeat`.
+- Pointed to the local SQLite file `prisma/dev.db` and `npx prisma studio` (http://localhost:5555) for visual browsing.
+
+## Message 24 — User
+
+> add more movies
+
+## Message 25 — Assistant (Catalog expansion to 16 films)
+
+- Extended `scripts/fetch-posters.mjs` with a Wikipedia MediaWiki API section for 8 additional official theatrical posters (`the-matrix.png`, `avatar.png`, `spirited-away.png`, `the-godfather.jpg`, `gladiator.png`, `titanic.png`, `whiplash.jpg`, `grand-budapest-hotel.png`) alongside the existing 8 TMDB posters; `npm run posters` now caches 16 images in `public/posters/`.
+- Added 8 real films to `prisma/seed.ts` with accurate genres, runtimes, languages, ratings, release years, original synopses, and matching posters: The Matrix, Avatar, Spirited Away, The Godfather, Gladiator, Titanic, Whiplash, The Grand Budapest Hotel (adds a new `Comedy` genre, picked up automatically by the dynamic genre filter).
+- Updated README artwork/credits to cover both TMDB and Wikipedia poster sources.
+- Seeded local SQLite via `npm run db:setup` (16 movies, 192 showtimes); pushed commits `dd1e5c4` to GitHub, triggering Vercel auto-deploy.
+- Because Vercel CLI hit a local out-of-memory error during `env pull`, seeded the hosted Neon Postgres through the app's own admin API (`POST /api/admin/movies` and `/api/admin/showtimes`) as admin, matching the existing showtime grid: production now serves 16 movies and 160 upcoming showtimes across 8 genres.
+- Verified all 8 new poster URLs return 200, live movie detail/seat map render, `Comedy` filter works, regular user still gets `403` on admin API, and local smoke test passes all 18 assertions (smoke-test movie cleaned up afterward).
+
 ---
 
 ## Declaration
