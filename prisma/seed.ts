@@ -110,6 +110,102 @@ const MOVIES = [
     releaseYear: 2024,
     featured: false,
   },
+  {
+    title: 'The Matrix',
+    description:
+      'A computer programmer learns that the world he knows is a simulated reality built by machines, and joins a rebellion to uncover the truth and free humanity.',
+    genre: 'Sci-Fi',
+    durationMins: 136,
+    posterUrl: '/posters/the-matrix.png',
+    language: 'English',
+    rating: 'R',
+    releaseYear: 1999,
+    featured: true,
+  },
+  {
+    title: 'Avatar',
+    description:
+      'A paraplegic former marine travels to Pandora to mine a valuable mineral, but his bond with the native Na’vi people forces him to choose between his mission and a new home.',
+    genre: 'Sci-Fi',
+    durationMins: 162,
+    posterUrl: '/posters/avatar.png',
+    language: 'English',
+    rating: 'PG-13',
+    releaseYear: 2009,
+    featured: false,
+  },
+  {
+    title: 'Spirited Away',
+    description:
+      'A young girl wanders into a world of spirits and must work in a mysterious bathhouse to rescue her parents and find her way back home.',
+    genre: 'Animation',
+    durationMins: 125,
+    posterUrl: '/posters/spirited-away.png',
+    language: 'Japanese',
+    rating: 'PG',
+    releaseYear: 2001,
+    featured: true,
+  },
+  {
+    title: 'The Godfather',
+    description:
+      'The aging patriarch of an organized crime dynasty transfers control of his empire to his reluctant son, drawing the family into a brutal struggle for power and loyalty.',
+    genre: 'Drama',
+    durationMins: 175,
+    posterUrl: '/posters/the-godfather.jpg',
+    language: 'English',
+    rating: 'R',
+    releaseYear: 1972,
+    featured: false,
+  },
+  {
+    title: 'Gladiator',
+    description:
+      'A betrayed Roman general is sold into slavery and rises through the arena to seek justice against the emperor who destroyed his family.',
+    genre: 'Action',
+    durationMins: 155,
+    posterUrl: '/posters/gladiator.png',
+    language: 'English',
+    rating: 'R',
+    releaseYear: 2000,
+    featured: false,
+  },
+  {
+    title: 'Titanic',
+    description:
+      'Two passengers from different social classes fall in love aboard the ill-fated maiden voyage of the RMS Titanic, facing tragedy as the ship sinks.',
+    genre: 'Romance',
+    durationMins: 195,
+    posterUrl: '/posters/titanic.png',
+    language: 'English',
+    rating: 'PG-13',
+    releaseYear: 1997,
+    featured: false,
+  },
+  {
+    title: 'Whiplash',
+    description:
+      'An ambitious jazz drummer enrolls at a prestigious conservatory, where an exacting instructor pushes him to the edge in pursuit of greatness.',
+    genre: 'Drama',
+    durationMins: 106,
+    posterUrl: '/posters/whiplash.jpg',
+    language: 'English',
+    rating: 'R',
+    releaseYear: 2014,
+    featured: false,
+  },
+  {
+    title: 'The Grand Budapest Hotel',
+    description:
+      'A legendary concierge and his young protégé become entangled in the theft of a priceless painting and a disputed family fortune at a storied European hotel.',
+    genre: 'Comedy',
+    durationMins: 99,
+    posterUrl: '/posters/grand-budapest-hotel.png',
+    language: 'English',
+    rating: 'R',
+    releaseYear: 2014,
+    featured: false,
+  },
 ];
 
 async function main() {

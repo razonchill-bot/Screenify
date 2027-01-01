@@ -16,7 +16,7 @@
 | Authentication | bcryptjs password hashing + signed JWT (`jose`) in an httpOnly cookie |
 | Validation | Zod |
 | eTicket QR | `qrcode` (client-side SVG/Data URL generation) |
-| Artwork | Official theatrical posters (500×750 JPGs, locally cached from TMDB via `scripts/fetch-posters.mjs`; credited in §6) |
+| Artwork | Official theatrical posters (16 films, locally cached JPG/PNG from TMDB and Wikipedia via `scripts/fetch-posters.mjs`; credited in §6) |
 
 ---
 
@@ -226,9 +226,9 @@ src/
 | tsx | TypeScript script runner (dev) | MIT |
 | dotenv | Environment variable loading (dev) | BSD-2-Clause |
 | System font stack (Segoe UI / Georgia / Arial) | Typography | OS-provided |
-| Official movie posters (`public/posters/*.jpg`) | The Movie Database (TMDB) image CDN, `image.tmdb.org` | Poster artwork © respective film studios/distributors; included for educational/demo use |
+| Official movie posters (`public/posters/*.{jpg,png}`) | The Movie Database (TMDB) image CDN, `image.tmdb.org` (8 films); English Wikipedia non-free theatrical poster files via the MediaWiki API (8 films) | Poster artwork © respective film studios/distributors; included for educational/demo use |
 
-The demo catalog uses real feature-film titles, runtimes, genres, languages, ratings, and release years, along with their official theatrical poster images sourced from [TMDB](https://www.themoviedb.org/). Plot synopses are original summaries written for this project. This product uses the TMDB API but is not endorsed or certified by TMDB. Posters are credited to their respective copyright holders and should be replaced or removed for commercial distribution.
+The demo catalog features 16 real feature-film titles with accurate runtimes, genres, languages, ratings, and release years, along with their official theatrical poster images sourced from [TMDB](https://www.themoviedb.org/) and [Wikipedia](https://en.wikipedia.org/). Plot synopses are original summaries written for this project. This product uses the TMDB API but is not endorsed or certified by TMDB. Posters are credited to their respective copyright holders and should be replaced or removed for commercial distribution.
 
 No external UI template, artwork pack, or paid asset was used.
 
