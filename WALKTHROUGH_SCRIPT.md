@@ -1,9 +1,9 @@
 # Screenify — 3–5 Minute Walkthrough Recording Script
 
-Record an **unedited** screen capture with voice narration (OBS / Windows Game Bar / Zoom) showing the live hosted app, database persistence, and project structure. Follow this sequence:
+Record an **unedited** screen capture with voice narration (OBS / Windows Game Bar / Zoom) showing the live hosted app, database persistence, and project structure. **Live URL:** https://screenify-rust.vercel.app. Follow this sequence:
 
 1. **0:00–0:30 — Home & catalog**
-   - Open the live link. Show hero, movie posters, genres, durations.
+   - Open the live link. Show hero, real movie posters, genres, durations.
    - Use search ("Inception"), genre pill ("Sci-Fi"), and date filter; clear filters.
    - Toggle Dark/Light mode in the navbar.
 
@@ -29,8 +29,8 @@ Record an **unedited** screen capture with voice narration (OBS / Windows Game B
    - Add a new movie and schedule a showtime → show it appearing in the catalog tables, then verify on the home page.
 
 6. **3:30–4:15 — Project structure & database**
-   - Show VS Code / File Explorer: `prisma/schema.prisma` (unique `(showtimeId, seatLabel)` constraint), `prisma/seed.ts`, `src/app/api/**` (role guards), `src/components/**`, `README.md` (backend docs), `AI_Logs/`, and git commit history (`git log --oneline`).
-   - Briefly show `prisma/dev.db` / seeded rows to demonstrate a real persistent database.
+   - Show VS Code / File Explorer: `prisma/schema.prisma` (unique `(showtimeId, seatLabel)` constraint), `prisma/schema.postgres.prisma`, `prisma/seed.ts`, `src/app/api/**` (role guards), `src/components/**`, `README.md` (backend docs), `AI_Logs/`, and git commit history (`git log --oneline`).
+   - Briefly show the Vercel deployment + Neon Postgres dashboard (or a DB query) to demonstrate real persistent data; locally, `prisma/dev.db` holds the SQLite copy.
 
 7. **4:15–4:30 — Closing**
    - Recap core + bonus features, simulated payments, GitHub repo link.

@@ -94,8 +94,55 @@ Also noted user request to move active blocking work to background; background s
 - Exported this full chat transcript to `AI_Logs/AI_Chat_Transcript.md` (this file) and updated `AI_Logs/AI_Disclosure.md`.
 - Checked deployment credentials: no Vercel/Render/Railway/Neon tokens present (only `GITHUB_PERSONAL_ACCESS_TOKEN`), so permanent cloud deployment requires the user's login/host credentials. Investigated temporary public tunnel options for a live demo link.
 
+## Message 13 — User (Follow-up requests, summarized)
+
+> Use real movies (not fictional), real poster images, polish the UI, and make it live on Vercel.
+
+## Message 14 — Assistant (Real-movie catalog & official posters)
+
+- Replaced the 8 fictional films with 8 real feature films (Inception, The Dark Knight, Interstellar, Spider-Man: Across the Spider-Verse, Parasite, Oppenheimer, La La Land, Dune: Part Two) with accurate genre, runtime, rating, language, and release year; synopses remain original summaries written for this project (`0caa04b`).
+- Added `scripts/fetch-posters.mjs` (`npm run posters`) to cache official TMDB theatrical poster JPGs into `public/posters/` and switched `posterUrl` values to those cached files; credited TMDB and the respective copyright holders in `README.md` (`2fc5ef2`).
+- Reseeded the local DB, reran `npm run lint`, `npm run build`, and the 18-assertion smoke test — all passed.
+- Added `WALKTHROUGH_SCRIPT.md` (3–5 minute unedited narrated recording script) and updated README links (`bbd57c3`).
+
+## Message 15 — Assistant (UI polish / unslop pass)
+
+- Refined the visual direction to a warm, exact theatrical cinema-lobby aesthetic: quiet neutral chrome, posters carry the color, removed purple gradients, uppercase tracked labels, bouncy hovers, excess badges/shadows; kept the ticket-perforation detail (`bed0fb1`).
+- Applied the polished styling across `globals.css`, `layout.tsx`, all pages and components; updated the smoke test's home-copy expectation to `Pick your film`; lint and production build passed.
+- Fixed a stale comment in `prisma/seed.ts`, added `postinstall: prisma generate`, and committed/pushed `cce3af5`.
+
+## Message 16 — User
+
+> Approved the Vercel device login link and selected "Approve + Postgres URL (Recommended)" for a persistent database.
+
+## Message 17 — Assistant (Vercel authentication & Neon Postgres provisioning)
+
+- `npx vercel@latest login` device flow completed as `razonchill-1397`; created Vercel project `screenify` and linked `C:\Users\Razon\Movie\movie-app`.
+- Accepted the Neon Marketplace terms (`vercel integration accept-terms neon --yes`) and provisioned a free Postgres resource `screenify-db`, which injected `DATABASE_URL`, `DATABASE_URL_POOLED`, `PRISMA_DATABASE_URL`, and `POSTGRES_URL` into Vercel project environments.
+- Generated a random `AUTH_SECRET` and added it as a Vercel secret for Production, Preview, and Development.
+
+## Message 18 — Assistant (Postgres-ready Prisma config & seed)
+
+- Added `prisma/schema.postgres.prisma` (identical models, `provider = "postgresql"`), `scripts/prisma-generate.mjs` (auto-selects Postgres schema in `postinstall` when `DATABASE_URL` starts with `postgres`), and `npm run db:setup:postgres` (`e5f25f7`).
+- Fixed a UTF-8 BOM written by PowerShell that caused Prisma schema validation error P1012, then ran `prisma db push` + `tsx prisma/seed.ts` against Neon: 2 users, 8 movies, 96 showtimes, 1 sample booking.
+
+## Message 19 — Assistant (Production deployment & live verification)
+
+- Deployed to Vercel production: **https://screenify-rust.vercel.app** (confirmed publicly accessible, HTTP 200).
+- Ran `BASE_URL=https://screenify-rust.vercel.app node scripts/smoke-test.mjs` — all 18 assertions passed against the hosted Postgres DB, then deleted the temporary smoke-test movie (cascaded showtime + booking) so production retains only clean seed data.
+- Verified live `/admin` renders **Access Denied** for `user@screenify.lk` and **Screenify Admin Panel** for `admin@screenify.lk`; verified posters, `/login`, `/my-bookings`, and `/api/recommendations` all return 200.
+- Updated `README.md` with the permanent live link, reproducible Vercel + Neon setup steps, and checklist (`0238b79`); connected GitHub auto-deploy (`vercel git connect --yes`) and redeployed the latest commit.
+
+## Message 20 — User
+
+> continue
+
+## Message 21 — Assistant (Submission readiness)
+
+- Updated `AI_Logs/AI_Chat_Transcript.md` and `AI_Logs/AI_Disclosure.md` to cover the full session through the Vercel deployment, corrected the disclosure to credit official TMDB posters, and provided recording guidance for the remaining unedited narrated walkthrough video.
+
 ---
 
 ## Declaration
 
-AI assistance was used only for brainstorming, architecture planning, scaffolding, code implementation help, and QA/debugging as permitted by the PULZ'27 AI policy. No pre-made template or full-app AI generator was used; all posters and code are original for this submission.
+AI assistance was used only for brainstorming, architecture planning, scaffolding, code implementation help, and QA/debugging as permitted by the PULZ'27 AI policy. No pre-made template or full-app AI generator was used; all application code, database schema, and plot synopses are original for this submission, and official theatrical poster artwork is credited to TMDB and the respective copyright holders in `README.md`.
