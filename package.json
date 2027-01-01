@@ -10,7 +10,8 @@
     "db:push": "prisma db push",
     "db:seed": "tsx prisma/seed.ts",
     "db:setup": "prisma generate && prisma db push && tsx prisma/seed.ts",
-    "postinstall": "prisma generate",
+    "db:setup:postgres": "prisma generate --schema=prisma/schema.postgres.prisma && prisma db push --schema=prisma/schema.postgres.prisma && tsx prisma/seed.ts",
+    "postinstall": "node scripts/prisma-generate.mjs",
     "posters": "node scripts/fetch-posters.mjs"
   },
   "dependencies": {
